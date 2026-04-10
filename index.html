@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Challenge</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; background: #2c3e50; color: white; }
+        .game-container { background: #34495e; padding: 20px; border-radius: 15px; box-shadow: 0 10px 0 #2c3e50; width: 300px; text-align: center; margin-top: 50px; }
+        #display { background: #ecf0f1; color: #2c3e50; padding: 15px; font-size: 24px; border-radius: 5px; margin-bottom: 15px; min-height: 30px; font-weight: bold; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        button { padding: 15px; font-size: 18px; border: none; border-radius: 5px; cursor: pointer; background: #bdc3c7; transition: 0.2s; }
+        button:hover { background: #95a5a6; }
+        .btn-enter { background: #27ae60; color: white; grid-column: span 2; }
+        .btn-clear { background: #e74c3c; color: white; }
+        #score-board { margin-bottom: 10px; font-size: 18px; color: #f1c40f; }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <div id="score-board">Pontos: <span id="score">0</span></div>
+    <div id="display">Aguardando...</div>
+    <div class="grid">
+        <button onclick="addNum('7')">7</button><button onclick="addNum('8')">8</button><button onclick="addNum('9')">9</button>
+        <button onclick="addNum('4')">4</button><button onclick="addNum('5')">5</button><button onclick="addNum('6')">6</button>
+        <button onclick="addNum('1')">1</button><button onclick="addNum('2')">2</button><button onclick="addNum('3')">3</button>
+        <button onclick="clearDisplay()" class="btn-clear">C</button><button onclick="addNum('0')">0</button>
+        <button onclick="checkResult()" class="btn-enter">Enter</button>
+    </div>
+</div>
+
+<script>
+    let currentAnswer = "";
+    let correctAnswer = 0;
+    let score = 0;
+    const displayElement = document.getElementById('display');
+    const scoreElement = document.getElementById('score');
+
+    function generateTask() {
+        const a = Math.floor(Math.random() * 12) + 1;
+        const b = Math.floor(Math.random() * 12) + 1;
+        const op = Math.random() > 0.5 ? '+' : '-';
+        
+        correctAnswer = op === '+' ? a + b : a - b;
+        displayElement.innerText = `${a} ${op} ${b} = ?`;
+        currentAnswer = "";
+    }
+
+    function addNum(num) {
+        currentAnswer += num;
+        displayElement.innerText = currentAnswer;
+    }
+
+    function clearDisplay() {
+        currentAnswer = "";
+        displayElement.innerText = "?";
+    }
+
+    function checkResult() {
+        if (parseInt(currentAnswer) === correctAnswer) {
+            score += 10;
+            scoreElement.innerText = score;
+            displayElement.style.background = "#2ecc71";
+            setTimeout(() => {
+                displayElement.style.background = "#ecf0f1";
+                generateTask();
+            }, 500);
+        } else {
+            displayElement.style.background = "#e74c3c";
+            setTimeout(() => {
+                displayElement.style.background = "#ecf0f1";
+                clearDisplay();
+            }, 500);
+        }
+    }
+
+    // Iniciar o jogo
+    generateTask();
+</script>
+
+</body>
+</html>
